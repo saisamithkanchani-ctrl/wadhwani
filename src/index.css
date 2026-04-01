@@ -1,0 +1,214 @@
+:root {
+  /* Default/Common Variables */
+  --font-body: 'Inter', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  
+  --color-white: #ffffff;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+
+  /* Theme Default (Farmer / Green Theme) */
+  --theme-primary: #15803d;     /* Green 700 */
+  --theme-primary-light: #22c55e; /* Green 500 */
+  --theme-primary-dark: #166534;  /* Green 800 */
+  --theme-bg-gradient: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  --theme-card-bg: rgba(255, 255, 255, 0.85);
+  --theme-accent: #f59e0b; /* Amber for ROI/Highlights */
+}
+
+/* Worker Theme (Blue/Professional) */
+[data-theme="worker"] {
+  --theme-primary: #1d4ed8;     /* Blue 700 */
+  --theme-primary-light: #3b82f6; /* Blue 500 */
+  --theme-primary-dark: #1e40af;  /* Blue 800 */
+  --theme-bg-gradient: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  --theme-card-bg: rgba(255, 255, 255, 0.9);
+  --theme-accent: #10b981; /* Blue theme accent green */
+}
+
+/* Vendor Theme (Orange/Commercial) */
+[data-theme="vendor"] {
+  --theme-primary: #c2410c;     /* Orange 700 */
+  --theme-primary-light: #f97316; /* Orange 500 */
+  --theme-primary-dark: #9a3412;  /* Orange 800 */
+  --theme-bg-gradient: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+  --theme-card-bg: rgba(255, 255, 255, 0.95);
+  --theme-accent: #2563eb; /* Orange theme accent blue */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--theme-bg-gradient);
+  background-attachment: fixed;
+  color: var(--color-gray-900);
+  min-height: 100vh;
+  margin: 0;
+  transition: background 0.4s ease;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Base Layout Config */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  padding-top: 6rem; /* Account for fixed top bar */
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Reusable Glassmorphism Cards */
+.glass-card {
+  background: var(--theme-card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Typography Utilities */
+.text-primary { color: var(--theme-primary); }
+.text-gradient {
+  background: linear-gradient(to right, var(--theme-primary), var(--theme-primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-muted { color: var(--color-gray-800); opacity: 0.7; }
+
+/* Components Layouts for TopBar */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  z-index: 50;
+}
+
+.topbar-left, .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo-text {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--theme-primary-dark);
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  color: var(--color-gray-800);
+}
+
+.btn-icon:hover {
+  background: var(--color-gray-100);
+}
+
+/* Utilities Buttons */
+.btn-primary {
+  background: var(--theme-primary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+.btn-primary:hover {
+  background: var(--theme-primary-dark);
+}
+
+/* Sidebar Navigation */
+.sidebar {
+  position: fixed;
+  top: 4.5rem;
+  left: -250px;
+  width: 250px;
+  height: calc(100vh - 4.5rem);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(0,0,0,0.05);
+  transition: left 0.3s ease;
+  z-index: 40;
+  padding: 2rem 1rem;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  color: var(--color-gray-800);
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+  background: var(--theme-primary-light);
+  color: white;
+}
